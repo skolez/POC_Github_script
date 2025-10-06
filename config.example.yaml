@@ -1,0 +1,44 @@
+# Example configuration file for GitHub Branch Protection Script
+# Copy this file to config.yaml and customize for your organization
+
+# GitHub settings
+github_org: "your-organization-name"
+github_token: "your-github-token-here"  # Or use GITHUB_TOKEN environment variable
+
+# Team/approval settings
+required_team: "deployment-team"  # Team slug or team ID
+required_reviewers: 1
+
+# Repository filtering
+# If include_repos is specified, only these repositories will be processed
+# If not specified, all non-archived, non-sandbox repositories will be processed
+include_repos: []
+  # - "important-app"
+  # - "critical-service"
+
+# Repositories to exclude from processing
+exclude_repos:
+  - "sandbox-repo"
+  - "test-repo"
+  - "experimental-project"
+
+# Branches to protect (these are the default environment branches)
+protected_branches:
+  - "uat"
+  - "train" 
+  - "production"
+  - "validation"
+
+# Execution settings
+dry_run: true  # Set to false to apply changes (or use --apply flag)
+verbose: false
+
+# Additional protection settings
+dismiss_stale_reviews: true
+require_code_owner_reviews: false
+required_status_checks: []
+  # - "continuous-integration"
+  # - "security-scan"
+enforce_admins: false
+allow_force_pushes: false
+allow_deletions: false
